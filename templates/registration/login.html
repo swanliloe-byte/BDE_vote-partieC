@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Connexion · BDE-Vote{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-4">
+    <h1 class="h3 mb-3">Connexion</h1>
+    <form method="post" class="card card-body shadow-sm" novalidate>
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      <div class="mb-3">
+        <label class="form-label" for="{{ form.username.id_for_label }}">Nom d'utilisateur</label>
+        <input type="text" name="username" id="{{ form.username.id_for_label }}" class="form-control" autofocus required autocomplete="username">
+        {{ form.username.errors }}
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="{{ form.password.id_for_label }}">Mot de passe</label>
+        <input type="password" name="password" id="{{ form.password.id_for_label }}" class="form-control" required autocomplete="current-password">
+        {{ form.password.errors }}
+      </div>
+      <input type="hidden" name="next" value="{{ next }}">
+      <button type="submit" class="btn btn-primary">Se connecter</button>
+    </form>
+  </div>
+</div>
+{% endblock %}
